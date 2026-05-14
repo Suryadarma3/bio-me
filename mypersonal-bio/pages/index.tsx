@@ -3,6 +3,7 @@ import {
   ScrollReveal,
   ParallaxBanner,
   ScrollProgress,
+  ProjectCard3D,
 } from "../components";
 import Image from "next/image";
 import Banners from "../components/Banner";
@@ -12,58 +13,6 @@ const belowLink = "いつか、私がヒトじゃなくなっても";
 /*const bio = "Blogger | Dreamer | Observer 🗿";*/
 
 const servername = "Made by tragic";
-
-type LinkCardProps = {
-  href: string;
-  emoji: string;
-  title: string;
-  description: string;
-  delay?: number;
-};
-
-function LinkCard({ href, emoji, title, description, delay = 0 }: LinkCardProps) {
-  return (
-    <ScrollReveal animation="fade-up" delay={delay} distance={30}>
-      <div className="bg-animate lift-on-hover group mb-1 w-full cursor-pointer rounded bg-gradient-to-r from-zinc-900 via-zinc-600 to-zinc-900 text-sm text-zinc-400 shadow transition-all">
-        <a
-          href={href}
-          target="_blank"
-          rel="noopener noreferrer nofollow"
-          className="w-full transition-all sm:hover:opacity-70"
-        >
-          <div>
-            <span className="relative mt-2 flex w-full flex-row items-center justify-between rounded bg-zinc-900 text-sm leading-tight">
-              <div className="flex items-center justify-center">
-                <div className="flex h-16 w-16 items-center justify-center rounded bg-zinc-800 bg-opacity-50 transition-transform duration-300 group-hover:scale-110">
-                  <span>{emoji}</span>
-                </div>
-                <div className="mx-4 flex flex-col">
-                  <span className="text-ellipsis text-[16px] text-zinc-400">
-                    {title}
-                  </span>
-                  <span className="xs:w-[220px] mt-1 w-[175px] truncate text-ellipsis whitespace-nowrap text-[14px] text-zinc-700 sm:w-[275px] md:w-[340px] lg:w-[400px]">
-                    {description}
-                  </span>
-                </div>
-              </div>
-              <span className="absolute right-2 text-zinc-600 transition-all duration-300 group-hover:right-1 group-hover:text-zinc-300">
-                <svg
-                  xmlns="http://www.w3.org/2000/svg"
-                  viewBox="0 0 20 20"
-                  fill="currentColor"
-                  aria-hidden="true"
-                  className="h-4 w-8"
-                >
-                  <path d="M10.293 3.293a1 1 0 011.414 0l6 6a1 1 0 010 1.414l-6 6a1 1 0 01-1.414-1.414L14.586 11H3a1 1 0 110-2h11.586l-4.293-4.293a1 1 0 010-1.414z" />
-                </svg>
-              </span>
-            </span>
-          </div>
-        </a>
-      </div>
-    </ScrollReveal>
-  );
-}
 
 export default function Home() {
   return (
@@ -246,36 +195,55 @@ export default function Home() {
                       </div>
                     </ScrollReveal>
 
-                    {/* Link cards with stagger reveal */}
-                    <div className="max-w-s mt-1 w-full space-y-2">
-                      <LinkCard
-                        href="/profile"
-                        emoji="🌐"
-                        title="Personal Website"
-                        description="Explore my biography, projects, and more"
-                        delay={0}
-                      />
-                      <LinkCard
-                        href="/virtualphotography"
-                        emoji="📸"
-                        title="Virtual Photography"
-                        description="A collection of my in-game photography"
-                        delay={120}
-                      />
-                      <LinkCard
-                        href="/mybot"
-                        emoji="🤖"
-                        title="Mewwme's"
-                        description="The music bot that fills your server with endless melodies"
-                        delay={240}
-                      />
-                      <LinkCard
-                        href="/airdrop"
-                        emoji="💸"
-                        title="Potencial Airdrop"
-                        description="Looking for a way to earn passive income effortlessly?"
-                        delay={360}
-                      />
+                    {/* Section: Projects with 3D cards */}
+                    <div className="max-w-s mt-4 w-full">
+                      <ScrollReveal animation="fade-up" delay={0}>
+                        <div className="mb-3 flex items-center gap-3 px-1">
+                          <span className="text-[11px] font-semibold uppercase tracking-[0.2em] text-banner">
+                            Projects
+                          </span>
+                          <div className="h-px flex-1 bg-gradient-to-r from-banner/40 via-zinc-700 to-transparent" />
+                        </div>
+                      </ScrollReveal>
+
+                      <div className="space-y-3">
+                        <ScrollReveal animation="fade-up" delay={0} distance={30}>
+                          <ProjectCard3D
+                            href="/profile"
+                            emoji="🌐"
+                            title="Personal Website"
+                            description="Explore my biography, projects, and more"
+                            tag="Web"
+                          />
+                        </ScrollReveal>
+                        <ScrollReveal animation="fade-up" delay={120} distance={30}>
+                          <ProjectCard3D
+                            href="/virtualphotography"
+                            emoji="📸"
+                            title="Virtual Photography"
+                            description="A collection of my in-game photography"
+                            tag="Gallery"
+                          />
+                        </ScrollReveal>
+                        <ScrollReveal animation="fade-up" delay={240} distance={30}>
+                          <ProjectCard3D
+                            href="/mybot"
+                            emoji="🤖"
+                            title="Mewwme's"
+                            description="The music bot that fills your server with endless melodies"
+                            tag="Bot"
+                          />
+                        </ScrollReveal>
+                        <ScrollReveal animation="fade-up" delay={360} distance={30}>
+                          <ProjectCard3D
+                            href="/airdrop"
+                            emoji="💸"
+                            title="Potencial Airdrop"
+                            description="Looking for a way to earn passive income effortlessly?"
+                            tag="Crypto"
+                          />
+                        </ScrollReveal>
+                      </div>
                     </div>
                   </div>
                   <div className="flex items-center justify-center rounded-full bg-primary bg-opacity-90 text-xs font-medium text-banner" />
